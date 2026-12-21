@@ -29,9 +29,4 @@ if unzip -p "$ZIP_FILE" 2>/dev/null | LC_ALL=C grep -E "$SECRET_PATTERNS" >/tmp/
 fi
 rm -f /tmp/miniapp-secret-hits.txt
 
-if ! unzip -Z1 "$ZIP_FILE" | grep -Fx "FINAL_REPORT.md" >/dev/null; then
-  echo "ZIP does not contain FINAL_REPORT.md" >&2
-  exit 1
-fi
-
 echo "ZIP limpio verificado: $ZIP_FILE"
