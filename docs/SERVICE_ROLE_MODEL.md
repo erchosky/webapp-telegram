@@ -17,7 +17,7 @@ límite de módulos.
 | Superficie | Control previo | Uso de service role |
 | --- | --- | --- |
 | API de usuario | `withAuth` valida firma y frescura de Telegram `initData` | Las consultas usan `ctx.user` derivado del usuario autenticado. |
-| Administración | middleware, sesión firmada/revocable; Actions con `requireAdmin`, origen y rate limit | Operaciones de soporte/administración. |
+| Administración | `proxy.ts`, sesión firmada/revocable; Actions con `requireAdmin`, origen y rate limit | Operaciones de soporte/administración. |
 | Webhook Telegram | secreto de cabecera, validación de payload y deduplicación | Procesa sólo actualizaciones autenticadas. |
 | Cron | Bearer `CRON_SECRET`, comparación segura y rate limit | Expiraciones y tareas de sistema. |
 | Bot/tareas internas | no son endpoints HTTP públicos | Operaciones de bot, logs y suscripciones. |

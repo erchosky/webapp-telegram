@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { VISIBLE_DEV_SCENARIOS, type DevScenario } from "@/lib/dev/mockData";
 import {
   getDevScenario,
@@ -15,15 +15,9 @@ export function DevSandboxPanel({
   onScenarioChange: () => void;
 }) {
   const { t } = useTelegram();
-  const [scenario, setScenario] = useState<DevScenario>("no_vip");
+  const scenario = useSyncExternalStore<DevScenario>(onDevScenarioChange, getDevScenario, () => "no_vip");
 
-  useEffect(() => {
-    setScenario(getDevScenario());
-    return onDevScenarioChange((next) => {
-      setScenario(next);
-      onScenarioChange();
-    });
-  }, [onScenarioChange]);
+  useEffect(() => onDevScenarioChange(() => onScenarioChange()), [onScenarioChange]);
 
   if (process.env.NODE_ENV !== "development") return null;
 

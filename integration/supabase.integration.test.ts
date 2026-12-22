@@ -7,7 +7,7 @@ const FIXTURE_USER_NO_ACCESS = "10000000-0000-4000-8000-000000000003";
 const PUBLIC_ITEM = "70000000-0000-4000-8000-000000000001";
 const HIDDEN_ITEM = "70000000-0000-4000-8000-000000000002";
 
-describe.sequential("Supabase local integration", () => {
+describe("Supabase local integration", () => {
   const { anon, service, status } = localClients();
   let authenticated: SupabaseClient;
   let authUserId: string;

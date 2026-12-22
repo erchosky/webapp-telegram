@@ -45,7 +45,7 @@ export const marketplaceInterestInputSchema = z.object({
 }).strict();
 
 const marketplaceInterestServiceInputSchema = marketplaceInterestInputSchema
-  .extend({ metadata: z.record(z.unknown()).optional() })
+  .extend({ metadata: z.record(z.string(), z.unknown()).optional() })
   .strict();
 
 export interface MarketplaceInterestDTO {

@@ -30,6 +30,8 @@ const HARNESS_USERS = {
   },
 } as const;
 
+const nowInSeconds = () => Math.floor(Date.now() / 1000);
+
 export default async function TelegramTestHarness({
   searchParams,
 }: {
@@ -41,7 +43,7 @@ export default async function TelegramTestHarness({
   const userKey = harnessUser(params.user);
   const credential = harnessCredential(params.credential);
   const user = HARNESS_USERS[userKey];
-  const now = Math.floor(Date.now() / 1000);
+  const now = nowInSeconds();
   let initData = signInitData(
     {
       auth_date: String(credential === "expired" ? now - 7_201 : now),

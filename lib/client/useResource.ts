@@ -22,41 +22,37 @@ export function useResource<T>(
 ): Resource<T> {
   const enabled = options.enabled ?? true;
   const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(enabled);
-  const [error, setError] = useState<string | null>(null);
+  // null while a request is in flight; its outcome once it settles.
+  const [settled, setSettled] = useState<{ error: string | null } | null>(null);
   const [nonce, setNonce] = useState(0);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
 
   useEffect(() => {
-    if (!enabled) {
-      setLoading(false);
-      setError(null);
-      return;
-    }
+    if (!enabled) return;
 
     const controller = new AbortController();
     let active = true;
-    setLoading(true);
-    setError(null);
 
     loader(controller.signal)
       .then((result) => {
-        if (active) setData(result);
+        if (!active) return;
+        setData(result);
+        setSettled({ error: null });
       })
       .catch((err) => {
-        if (!active || controller.signal.aborted) return;
-        setError(err instanceof Error ? err.message : errorLabel);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+        if (!active) return;
+        setSettled({ error: err instanceof Error ? err.message : errorLabel });
       });
 
     return () => {
       active = false;
       controller.abort();
+      setSettled(null);
     };
   }, [enabled, errorLabel, loader, nonce]);
 
+  const loading = enabled && settled === null;
+  const error = enabled ? (settled?.error ?? null) : null;
   return { data, loading, error, reload, setData };
 }
