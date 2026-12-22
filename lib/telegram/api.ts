@@ -128,7 +128,3 @@ export const banUser = (chatId: string | number, telegramUserId: string | number
 export const unbanUser = (chatId: string | number, telegramUserId: string | number) =>
   api().unbanChatMember(chatId, Number(telegramUserId), { only_if_banned: true });
 
-export async function kickUser(chatId: string | number, telegramUserId: string | number) {
-  await banUser(chatId, telegramUserId);
-  await unbanUser(chatId, telegramUserId);
-}

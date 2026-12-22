@@ -116,6 +116,3 @@ export function webhookEnv(): WebhookEnv {
   return webhookCache;
 }
 
-export function envValue(name: keyof ServerEnv) {
-  return serverEnv()[name];
-}

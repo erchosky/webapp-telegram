@@ -273,30 +273,6 @@ export async function savePlan(formData: FormData) {
   revalidatePath("/admin/webapp/plans");
 }
 
-export async function saveSetting(formData: FormData) {
-  await protectWebappMutation();
-  const key = required(formData, "key");
-  const payload = {
-    key,
-    value: parseSettingJson(required(formData, "value")),
-    is_public: formData.get("is_public") === "on",
-    description: stringOrNull(formData.get("description")),
-  };
-  const { error } = await createAdminClient()
-    .from("webapp_settings")
-    .upsert(payload, { onConflict: "key" });
-  if (error) throw dbError(error);
-  await auditLog("webapp_setting_saved", "Setting WebApp guardado", undefined, {
-    module: "webapp",
-    table: "webapp_settings",
-    key,
-    is_public: payload.is_public
-  });
-  revalidatePath("/admin/webapp/branding");
-  revalidatePath("/admin/webapp/home");
-  revalidatePath("/api/marketplace");
-}
-
 export async function saveMarketplaceSettings(formData: FormData) {
   await protectWebappMutation();
   const db = createAdminClient();

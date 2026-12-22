@@ -268,6 +268,3 @@ export function operationalStatusDescription(status?: string | null) {
   return operationalStatusInfo(status).description;
 }
 
-export function operationalStatusTone(status?: string | null): Tone {
-  return operationalStatusInfo(status).tone as Tone;
-}
