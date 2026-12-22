@@ -69,7 +69,7 @@ export function SubscriptionDateManager({
   };
 
   return (
-    <div className="mt-4 rounded-md border border-borderSoft bg-black/10 p-3">
+    <div className="mt-4 rounded-md border border-borderSoft bg-panelSoft p-3">
       <p className="text-sm font-medium">Cambios rápidos de caducidad</p>
       <p className="mt-1 text-xs text-muted">
         Si está activo se suma desde la caducidad actual. Si está caducado o pendiente se suma desde ahora.
@@ -81,7 +81,7 @@ export function SubscriptionDateManager({
           value={reason}
           onChange={(event) => setReason(event.target.value)}
           placeholder="Ej. renovación pagada por Bizum, ajuste manual…"
-          className="mt-1 block w-full rounded-md border border-borderSoft bg-black/20 px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+          className="mt-1 block w-full rounded-md border border-borderSoft bg-panelSoft px-3 py-2 text-sm text-ink outline-none focus:border-accent"
         />
       </label>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export function SubscriptionDateManager({
             onChange={(event) => setManualDate(event.target.value)}
             type="datetime-local"
             required
-            className="mt-1 block rounded-md border border-borderSoft bg-black/20 px-3 py-2 text-sm text-ink"
+            className="mt-1 block rounded-md border border-borderSoft bg-panelSoft px-3 py-2 text-sm text-ink"
           />
         </label>
         {manualIso ? <p className="pb-2 text-xs text-muted">Nueva caducidad: {formatDate(manualIso)}</p> : null}

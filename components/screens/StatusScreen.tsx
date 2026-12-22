@@ -125,7 +125,7 @@ function ExpiryRow({ me, accessState }: { me: MeDTO; accessState: ReturnType<typ
   if (!formatted) return null;
 
   return (
-    <div className="flex items-start gap-2 border-t border-black/5 pt-3">
+    <div className="flex items-start gap-2 border-t border-borderSoft pt-3">
       <CalendarClock className="mt-0.5 h-5 w-5 text-tg-hint" />
       <div>
         <p className="text-sm text-tg-hint">
@@ -159,11 +159,11 @@ function StatusBadge({ status }: { status: SubscriptionStatus }) {
     cancelled: t.status.noSubscription,
   };
   const tone: Record<SubscriptionStatus, string> = {
-    active: "bg-green-100 text-green-700",
-    pending: "bg-amber-100 text-amber-700",
-    needs_manual_review: "bg-amber-100 text-amber-700",
-    expired: "bg-red-100 text-red-700",
-    cancelled: "bg-zinc-200 text-zinc-700",
+    active: "bg-success/10 text-success",
+    pending: "bg-warning/10 text-warning",
+    needs_manual_review: "bg-warning/10 text-warning",
+    expired: "bg-red-100 text-danger",
+    cancelled: "bg-panelSoft text-muted",
   };
   return (
     <span

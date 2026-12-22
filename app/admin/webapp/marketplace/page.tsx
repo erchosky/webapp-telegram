@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { formatPrice } from "@/lib/utils";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import { Button } from "@/components/ui/Button";
@@ -59,14 +60,14 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
         description="Productos, imágenes e intereses del catálogo WebApp."
         action={<Link href="#new-product" className="rounded-card bg-tg-button px-3 py-2 text-sm font-semibold text-tg-buttonText">Nuevo producto</Link>}
       />
-      {pageError ? <p className="rounded-card bg-red-50 p-3 text-sm text-red-700">{pageError}</p> : null}
-      <form method="get" className="flex flex-col gap-3 rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5 sm:flex-row sm:items-end"><label className="min-w-0 flex-1 text-sm"><span className="mb-1 block font-medium">Buscar producto</span><input name="q" defaultValue={params.q ?? ""} maxLength={100} className="w-full rounded-card border border-black/10 p-2" /></label><label className="text-sm"><span className="mb-1 block font-medium">Estado</span><select name="status" defaultValue={selectedStatus} className="rounded-card border border-black/10 p-2"><option value="all">Todos</option><option value="available">Disponible</option><option value="reserved">Reservado</option><option value="sold">Agotado/vendido</option><option value="hidden">Oculto</option></select></label><button className="min-h-11 rounded-card bg-tg-button px-4 py-2 font-semibold text-tg-buttonText">Filtrar</button><Link href="/admin/webapp/marketplace" className="min-h-11 rounded-card border border-black/10 px-4 py-2">Limpiar</Link></form>
+      {pageError ? <p className="rounded-card bg-danger/10 p-3 text-sm text-danger">{pageError}</p> : null}
+      <form method="get" className="flex flex-col gap-3 rounded-card bg-panel p-4 ring-1 ring-borderSoft sm:flex-row sm:items-end"><label className="min-w-0 flex-1 text-sm"><span className="mb-1 block font-medium">Buscar producto</span><input name="q" defaultValue={params.q ?? ""} maxLength={100} className="w-full rounded-card border border-borderSoft p-2" /></label><label className="text-sm"><span className="mb-1 block font-medium">Estado</span><select name="status" defaultValue={selectedStatus} className="rounded-card border border-borderSoft p-2"><option value="all">Todos</option><option value="available">Disponible</option><option value="reserved">Reservado</option><option value="sold">Agotado/vendido</option><option value="hidden">Oculto</option></select></label><button className="min-h-11 rounded-card bg-tg-button px-4 py-2 font-semibold text-tg-buttonText">Filtrar</button><Link href="/admin/webapp/marketplace" className="min-h-11 rounded-card border border-borderSoft px-4 py-2">Limpiar</Link></form>
       <section className="grid gap-3 sm:grid-cols-3" aria-label="Resumen marketplace">
         <Metric label="Productos visibles" value={activeItems.filter((row) => row.public_visible !== false && row.status !== "hidden").length} />
         <Metric label="Vendidos" value={items.data.filter((row) => row.status === "sold").length} />
         <Metric label="Intereses registrados" value={interests.data.length} />
       </section>
-      <details id="new-product" className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+      <details id="new-product" className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
         <summary className="cursor-pointer text-base font-semibold">Crear producto</summary>
         <p className="mt-1 text-sm text-tg-hint">Crea el producto con la misma información e imagen principal disponible en edición.</p>
         <ItemForm categories={visibleCategories} />
@@ -78,14 +79,14 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
           const primaryImage = findPrimaryImage(itemImages);
           const categoryName = categoryById.get(String(row.category_id ?? "")) ?? "Sin categoría";
           return (
-            <article key={row.id as string} className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+            <article key={row.id as string} className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
               <div className="grid gap-4 lg:grid-cols-[7rem_1fr_auto] lg:items-start">
                 <ProductThumbnail image={primaryImage} title={String(row.title ?? "Producto")} />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="break-words text-lg font-bold">{row.title as string}</h2>
                     <StatusBadge status={(row.status as string) ?? "available"} />
-                    {row.requires_active_access === true ? <span className="rounded-full bg-black/10 px-2 py-1 text-xs">Requiere acceso activo</span> : null}
+                    {row.requires_active_access === true ? <span className="rounded-full bg-panelSoft px-2 py-1 text-xs">Requiere acceso activo</span> : null}
                   </div>
                   <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
                     <Field label="Precio" value={priceLabel(row)} />
@@ -97,16 +98,16 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
                   <ImagePath image={primaryImage} />
                 </div>
                 <div className="flex flex-wrap gap-2 lg:justify-end">
-                  <a href={`#edit-${row.id as string}`} className="rounded-card border border-black/10 px-3 py-2 text-sm font-semibold">Editar</a>
-                  <Link href="/" target="_blank" rel="noreferrer" className="rounded-card border border-black/10 px-3 py-2 text-sm font-semibold">Preview</Link>
+                  <a href={`#edit-${row.id as string}`} className="rounded-card border border-borderSoft px-3 py-2 text-sm font-semibold">Editar</a>
+                  <Link href="/" target="_blank" rel="noreferrer" className="rounded-card border border-borderSoft px-3 py-2 text-sm font-semibold">Preview</Link>
                   <form action={deleteRow}>
                     <input type="hidden" name="table" value="marketplace_items" />
                     <input type="hidden" name="id" value={row.id as string} />
-                    <ConfirmSubmitButton message="¿Archivar este producto?" className="rounded-card border border-red-200 px-3 py-2 text-sm font-semibold text-tg-destructive">Archivar</ConfirmSubmitButton>
+                    <ConfirmSubmitButton message="¿Archivar este producto?" className="rounded-card border border-danger/30 px-3 py-2 text-sm font-semibold text-tg-destructive">Archivar</ConfirmSubmitButton>
                   </form>
                 </div>
               </div>
-              <details id={`edit-${row.id as string}`} className="mt-4 rounded-card bg-tg-bg p-4 ring-1 ring-black/5">
+              <details id={`edit-${row.id as string}`} className="mt-4 rounded-card bg-tg-bg p-4 ring-1 ring-borderSoft">
                 <summary className="cursor-pointer font-semibold">Editar producto e imágenes</summary>
                 <form action={saveItem} className="mt-4 grid gap-3 md:grid-cols-4">
                   <input type="hidden" name="id" value={row.id as string} />
@@ -133,7 +134,7 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
                   <Button pendingText="Subiendo y guardando...">Guardar producto</Button>
                 </form>
                 <ImageList itemId={row.id as string} images={itemImages} />
-                <form action={saveItemImage} className="mt-4 grid gap-3 border-t border-black/10 pt-4 md:grid-cols-4">
+                <form action={saveItemImage} className="mt-4 grid gap-3 border-t border-borderSoft pt-4 md:grid-cols-4">
                   <input type="hidden" name="item_id" value={row.id as string} />
                   <Input name="alt_text" label="Alt" />
                   <ImageUploadField label="Añadir imagen a la galería" />
@@ -146,8 +147,8 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
         })}
         {visibleItems.length === 0 ? <EmptyState title="Sin productos activos" body="Crea el primer producto para empezar a ordenar el catálogo." /> : null}
       </section>
-      <nav className="flex items-center justify-between text-sm"><span>Página {page} de {pageCount}</span><div className="flex gap-2">{page > 1 ? <Link href={marketplacePageHref(params, selectedStatus, page - 1)} className="rounded-card border border-black/10 px-3 py-2">Anterior</Link> : null}{page < pageCount ? <Link href={marketplacePageHref(params, selectedStatus, page + 1)} className="rounded-card border border-black/10 px-3 py-2">Siguiente</Link> : null}</div></nav>
-      {archivedItems.length > 0 ? <section className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5"><h2 className="font-semibold">Productos archivados</h2><p className="mt-1 text-sm text-tg-hint">Se restauran ocultos y sin visibilidad pública. Los intereses históricos permanecen.</p><div className="mt-3 space-y-2">{archivedItems.map((row) => <article key={row.id as string} className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-tg-bg p-3"><div><p className="font-semibold">{row.title as string}</p><p className="text-xs text-tg-hint">{interestCountByItem.get(row.id as string) ?? 0} intereses históricos</p></div><form action={restoreRow}><input type="hidden" name="table" value="marketplace_items" /><input type="hidden" name="id" value={row.id as string} /><Button variant="secondary" pendingText="Restaurando...">Restaurar oculto</Button></form></article>)}</div></section> : null}
+      <nav className="flex items-center justify-between text-sm"><span>Página {page} de {pageCount}</span><div className="flex gap-2">{page > 1 ? <Link href={marketplacePageHref(params, selectedStatus, page - 1)} className="rounded-card border border-borderSoft px-3 py-2">Anterior</Link> : null}{page < pageCount ? <Link href={marketplacePageHref(params, selectedStatus, page + 1)} className="rounded-card border border-borderSoft px-3 py-2">Siguiente</Link> : null}</div></nav>
+      {archivedItems.length > 0 ? <section className="rounded-card bg-panel p-4 ring-1 ring-borderSoft"><h2 className="font-semibold">Productos archivados</h2><p className="mt-1 text-sm text-tg-hint">Se restauran ocultos y sin visibilidad pública. Los intereses históricos permanecen.</p><div className="mt-3 space-y-2">{archivedItems.map((row) => <article key={row.id as string} className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-tg-bg p-3"><div><p className="font-semibold">{row.title as string}</p><p className="text-xs text-tg-hint">{interestCountByItem.get(row.id as string) ?? 0} intereses históricos</p></div><form action={restoreRow}><input type="hidden" name="table" value="marketplace_items" /><input type="hidden" name="id" value={row.id as string} /><Button variant="secondary" pendingText="Restaurando...">Restaurar oculto</Button></form></article>)}</div></section> : null}
     </main>
   );
 }
@@ -166,7 +167,7 @@ function PageHeader({ title, description, action }: { title: string; description
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-card bg-tg-bg p-4 ring-1 ring-black/5">
+    <div className="rounded-card bg-tg-bg p-4 ring-1 ring-borderSoft">
       <p className="text-sm text-tg-hint">{label}</p>
       <p className="mt-1 text-2xl font-bold">{value}</p>
     </div>
@@ -190,7 +191,7 @@ function StatusBadge({ status }: { status: string }) {
     hidden: "Borrador / oculto",
     archived: "Archivado",
   }[status] ?? status;
-  const tone = status === "sold" ? "bg-emerald-100 text-emerald-800" : status === "hidden" ? "bg-zinc-200 text-zinc-700" : "bg-blue-100 text-blue-800";
+  const tone = status === "sold" ? "bg-success/10 text-success" : status === "hidden" ? "bg-panelSoft text-muted" : "bg-accent/10 text-accent";
   return <span className={`rounded-full px-2 py-1 text-xs font-semibold ${tone}`}>{label}</span>;
 }
 
@@ -200,13 +201,13 @@ function ImageList({ itemId, images }: { itemId: string; images: Record<string, 
   }
 
   return (
-    <div className="mt-4 grid gap-3 border-t border-black/10 pt-4 md:grid-cols-2">
+    <div className="mt-4 grid gap-3 border-t border-borderSoft pt-4 md:grid-cols-2">
       {images.map((image) => (
-        <div key={image.id as string} className="grid gap-3 rounded-card bg-tg-secondaryBg p-3 text-sm ring-1 ring-black/10 sm:grid-cols-[5rem_1fr]">
+        <div key={image.id as string} className="grid gap-3 rounded-card bg-panel p-3 text-sm ring-1 ring-borderSoft sm:grid-cols-[5rem_1fr]">
           <ProductThumbnail image={image} title={(image.alt_text as string) || "Imagen de producto"} compact />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              {image.is_primary ? <span className="rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-800">Principal</span> : <span className="rounded-full bg-black/10 px-2 py-1 text-xs">Secundaria</span>}
+              {image.is_primary ? <span className="rounded-full bg-accent/10 px-2 py-1 text-xs font-semibold text-accent">Principal</span> : <span className="rounded-full bg-panelSoft px-2 py-1 text-xs">Secundaria</span>}
               <span className="text-xs text-tg-hint">orden {String(image.sort_order ?? 10)}</span>
               {image.width && image.height ? <span className="text-xs text-tg-hint">{String(image.width)} × {String(image.height)} px</span> : null}
             </div>
@@ -239,7 +240,7 @@ function ProductThumbnail({ image, title, compact = false }: { image?: Record<st
   return (
     <div
       aria-label={publicUrl ? title : undefined}
-      className={`${compact ? "h-20" : "h-28"} overflow-hidden rounded-card bg-tg-bg ring-1 ring-black/10`}
+      className={`${compact ? "h-20" : "h-28"} overflow-hidden rounded-card bg-tg-bg ring-1 ring-borderSoft`}
     >
       {publicUrl ? (
         <div className="h-full w-full bg-cover bg-center" style={style} />
@@ -261,7 +262,7 @@ function ImagePath({ image }: { image?: Record<string, unknown> }) {
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-card border border-dashed border-black/20 bg-tg-bg p-4 text-sm">
+    <div className="rounded-card border border-dashed border-borderSoft bg-tg-bg p-4 text-sm">
       <p className="font-semibold">{title}</p>
       <p className="mt-1 text-tg-hint">{body}</p>
     </div>
@@ -300,7 +301,7 @@ function Input(props: React.InputHTMLAttributes<HTMLInputElement> & { label: str
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium">{label}</span>
-      <input {...rest} placeholder={label} className="w-full rounded-card border border-black/10 p-2" />
+      <input {...rest} placeholder={label} className="w-full rounded-card border border-borderSoft p-2" />
     </label>
   );
 }
@@ -308,7 +309,7 @@ function Input(props: React.InputHTMLAttributes<HTMLInputElement> & { label: str
 function Checkbox(props: React.InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   const { label, ...rest } = props;
   return (
-    <label className="flex min-h-11 items-center gap-2 rounded-card border border-black/10 px-3 py-2 text-sm">
+    <label className="flex min-h-11 items-center gap-2 rounded-card border border-borderSoft px-3 py-2 text-sm">
       <input {...rest} type="checkbox" /> {label}
     </label>
   );
@@ -318,7 +319,7 @@ function CategorySelect({ rows, defaultValue = "" }: { rows: Record<string, unkn
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium">Categoría</span>
-      <select name="category_id" defaultValue={defaultValue} className="w-full rounded-card border border-black/10 p-2">
+      <select name="category_id" defaultValue={defaultValue} className="w-full rounded-card border border-borderSoft p-2">
         <option value="">Sin categoría</option>
         {rows.map((row) => (
           <option key={row.id as string} value={row.id as string}>{row.title as string}</option>
@@ -332,7 +333,7 @@ function StatusSelect({ defaultValue }: { defaultValue?: string }) {
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium">Estado</span>
-      <select name="status" defaultValue={defaultValue} className="w-full rounded-card border border-black/10 p-2">
+      <select name="status" defaultValue={defaultValue} className="w-full rounded-card border border-borderSoft p-2">
         <option value="available">Disponible</option>
         <option value="reserved">Reservado</option>
         <option value="sold">Vendido</option>
@@ -343,11 +344,11 @@ function StatusSelect({ defaultValue }: { defaultValue?: string }) {
 }
 
 function KindSelect() {
-  return <label className="block text-sm"><span className="mb-1 block font-medium">Tipo</span><select name="kind" defaultValue="physical_piece" className="w-full rounded-card border border-black/10 p-2"><option value="physical_piece">Pieza física</option><option value="online_content">Contenido online</option><option value="custom_request">Solicitud personalizada</option><option value="wishlist">Wishlist</option><option value="promotion">Promoción</option></select></label>;
+  return <label className="block text-sm"><span className="mb-1 block font-medium">Tipo</span><select name="kind" defaultValue="physical_piece" className="w-full rounded-card border border-borderSoft p-2"><option value="physical_piece">Pieza física</option><option value="online_content">Contenido online</option><option value="custom_request">Solicitud personalizada</option><option value="wishlist">Wishlist</option><option value="promotion">Promoción</option></select></label>;
 }
 
 function DeliverySelect() {
-  return <label className="block text-sm"><span className="mb-1 block font-medium">Entrega</span><select name="delivery_type" defaultValue="manual" className="w-full rounded-card border border-black/10 p-2"><option value="manual">Manual</option><option value="telegram">Telegram</option><option value="external">Externa</option></select></label>;
+  return <label className="block text-sm"><span className="mb-1 block font-medium">Entrega</span><select name="delivery_type" defaultValue="manual" className="w-full rounded-card border border-borderSoft p-2"><option value="manual">Manual</option><option value="telegram">Telegram</option><option value="external">Externa</option></select></label>;
 }
 
 function findPrimaryImage(images: Record<string, unknown>[]) {
@@ -357,7 +358,7 @@ function findPrimaryImage(images: Record<string, unknown>[]) {
 function priceLabel(row: Record<string, unknown>) {
   if (typeof row.price_label === "string" && row.price_label) return row.price_label;
   if (row.price === null || row.price === undefined || row.price === "") return "Sin precio";
-  return `${String(row.price)} ${String(row.currency ?? "EUR")}`;
+  return formatPrice(row.price, row.currency);
 }
 
 function marketplacePageHref(params: { q?: string }, status: string, page: number) {

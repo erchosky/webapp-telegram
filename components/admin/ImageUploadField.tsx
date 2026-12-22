@@ -65,7 +65,7 @@ export function ImageUploadField({
   }
 
   return (
-    <fieldset className="space-y-2 rounded-card border border-black/10 p-3 md:col-span-2">
+    <fieldset className="space-y-2 rounded-card border border-borderSoft p-3 md:col-span-2">
       <legend className="px-1 text-sm font-semibold">{label}</legend>
       <label
         htmlFor={id}

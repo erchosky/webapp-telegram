@@ -18,7 +18,7 @@ type LogRow = {
 function MetadataBlock({ metadata }: { metadata: unknown }) {
   if (!metadata) return null;
   return (
-    <details className="mt-2 rounded-md border border-borderSoft bg-black/20 p-2 text-xs">
+    <details className="mt-2 rounded-md border border-borderSoft bg-panelSoft p-2 text-xs">
       <summary className="cursor-pointer text-muted">Ver metadata</summary>
       <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words text-muted">
         {JSON.stringify(metadata, null, 2)}

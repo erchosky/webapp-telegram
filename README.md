@@ -1,21 +1,66 @@
 # Plataforma Telegram
 
+**Una MiniApp de Telegram con catálogo y acceso VIP, y el panel desde el que se gestiona.**
+
+![Resumen del grupo VIP con avisos, miembros e incidencias](docs/capturas/guard.webp)
+
+| Estado | Dónde funciona | Hecho con |
+| --- | --- | --- |
+| 👌🏼 Hecho y funcionando | Telegram (bot y MiniApp) y panel web | Next.js, TypeScript, Supabase, grammY y Tailwind CSS |
+
 Aquí la idea es aprovechar Telegram para tener una webapp dentro de la propia aplicación, sin mandar al usuario de un sitio para otro. He separado el bot, los accesos VIP, el catálogo y la parte de administración en módulos.
 
 Desde la MiniApp se puede consultar el catálogo y mostrar interés por productos, y desde el panel se pueden gestionar las categorías y el contenido. El acceso VIP lo controla el servidor y los pagos se validan manualmente.
-
 
 Plataforma modular para gestionar un bot de Telegram, accesos VIP, una MiniApp y el contenido de un catálogo desde paneles de administración.
 
 Los cuatro módulos comparten Next.js 15, servicios de servidor y datos de Supabase. El pago y su validación son manuales; la MiniApp consulta el estado de acceso y no concede permisos por sí sola.
 
-[Relación entre módulos](#relación-entre-módulos) · [Catálogo y solicitudes de interés](#catálogo-y-solicitudes-de-interés) · [Funciones activas y desactivadas](#funciones-activas-y-desactivadas) · [Tecnologías y entorno](#tecnologías-y-entorno) · [Desarrollo local](#desarrollo-local) · [Pruebas y verificación](#pruebas-y-verificación)
+[Así se ve](#así-se-ve) · [Por dónde empezaría](#por-dónde-empezaría) · [Cómo arrancarlo](#cómo-arrancarlo) · [Relación entre módulos](#relación-entre-módulos) · [Catálogo y solicitudes de interés](#catálogo-y-solicitudes-de-interés) · [Funciones activas y desactivadas](#funciones-activas-y-desactivadas) · [ZIP limpio](#zip-limpio) · [Validaciones pendientes en el entorno de pruebas](#validaciones-pendientes-en-el-entorno-de-pruebas)
 
----
+## Así se ve
+
+**Inicio de la MiniApp**
+
+<img src="docs/capturas/mini-inicio.webp" alt="MiniApp con el estado del acceso y las acciones principales" width="300">
+
+**Catálogo**
+
+<img src="docs/capturas/mini-privado.webp" alt="Catálogo dentro de Telegram con precios y botón de interés" width="300">
+
+**Tu acceso**
+
+<img src="docs/capturas/mini-acceso.webp" alt="Estado del acceso y fecha en la que caduca" width="300">
+
+**Usuarios**
+
+![Usuarios con su estado y acciones rápidas](docs/capturas/usuarios.webp)
+
+**Productos**
+
+![Gestión de productos con filtros](docs/capturas/catalogo.webp)
+
+**Planes**
+
+![Planes con precio, duración y estado](docs/capturas/planes.webp)
+
+*Capturas en local con Telegram simulado y un catálogo de ejemplo.*
 
 ## Por dónde empezaría
 
 Yo empezaría por revisar un producto ficticio desde la MiniApp y luego cambiaría su categoría desde el panel. Las altas VIP siguen otro recorrido. Dejé los módulos separados en el README para que se vea qué parte lleva el catálogo y cuál comprueba el acceso.
+
+## Cómo arrancarlo
+
+```bash
+npm ci
+npm run supabase:start
+npm run supabase:reset
+npm run supabase:wait
+npm run dev
+```
+
+La ruta `/` requiere `initData` válido. `/dev`, `/dev/sandbox` y `/e2e-harness/telegram` están condicionadas a desarrollo/pruebas y devuelven 404 en el build normal. La guía completa está en [docs/INTEGRATION_PLATFORM.md](docs/INTEGRATION_PLATFORM.md).
 
 ## Relación entre módulos
 
@@ -50,54 +95,6 @@ Desactivadas por defecto:
 
 No hay checkout, Stripe ni concesión automática de acceso por pagos. El pago y la validación siguen siendo manuales. No hay acceso cliente directo a Supabase Realtime.
 
-## Tecnologías y entorno
-
-Requiere Node 22, npm, Docker/Colima y Supabase CLI. Copia `.env.example` a `.env.local`; nunca incluyas ese archivo en Git o en el ZIP. Las variables principales son `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, secretos de Telegram/cron/admin/sesión y las variables `NEXT_PUBLIC_*` documentadas en `.env.example`.
-
-Valida sin imprimir secretos:
-
-```bash
-npm run check:env
-```
-
-## Desarrollo local
-
-```bash
-npm ci
-npm run supabase:start
-npm run supabase:reset
-npm run supabase:wait
-npm run dev
-```
-
-La ruta `/` requiere `initData` válido. `/dev`, `/dev/sandbox` y `/e2e-harness/telegram` están condicionadas a desarrollo/pruebas y devuelven 404 en el build normal. La guía completa está en [docs/INTEGRATION_PLATFORM.md](docs/INTEGRATION_PLATFORM.md).
-
-## Pruebas y verificación
-
-Verificación completa desde volúmenes locales vacíos, incluida una segunda reconstrucción de base:
-
-```bash
-npm run verify:local:full
-```
-
-Comandos individuales:
-
-```bash
-npm run test:db
-npm run supabase:lint
-npm run lint
-npm run typecheck
-npm test
-npm run test:coverage
-npm run test:integration
-npm run test:integration:coverage
-npm run db:performance
-npm run build
-npm run test:e2e:build
-npm run test:e2e
-npm audit --audit-level=high
-```
-
 ## ZIP limpio
 
 ```bash
@@ -124,3 +121,39 @@ El entorno local usa Telegram simulado y Supabase local. Antes de producción de
 - [Backup y restauración](docs/BACKUP_RESTORE.md)
 
 `docs/FUSION_WITH_VIP_GUARD.md` y `docs/FUTURE_INTEGRATION.md` se conservan como contexto histórico y ya no describen el estado actual.
+
+## Con qué está hecho
+
+Requiere Node 22, npm, Docker/Colima y Supabase CLI. Copia `.env.example` a `.env.local`; nunca incluyas ese archivo en Git o en el ZIP. Las variables principales son `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, secretos de Telegram/cron/admin/sesión y las variables `NEXT_PUBLIC_*` documentadas en `.env.example`.
+
+Valida sin imprimir secretos:
+
+```bash
+npm run check:env
+```
+
+## Pruebas
+
+Verificación completa desde volúmenes locales vacíos, incluida una segunda reconstrucción de base:
+
+```bash
+npm run verify:local:full
+```
+
+Comandos individuales:
+
+```bash
+npm run test:db
+npm run supabase:lint
+npm run lint
+npm run typecheck
+npm test
+npm run test:coverage
+npm run test:integration
+npm run test:integration:coverage
+npm run db:performance
+npm run build
+npm run test:e2e:build
+npm run test:e2e
+npm audit --audit-level=high
+```

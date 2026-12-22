@@ -5,7 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "rounded-lg border border-borderSoft bg-panel/88 p-4 shadow-soft backdrop-blur",
+        "rounded-lg border border-borderSoft bg-panel p-4 shadow-soft",
         className
       )}
       {...props}
@@ -15,7 +15,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 
 export function CardTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-1 text-xs font-semibold uppercase tracking-normal text-tg-hint">
+    <h2 className="mb-1 text-[15px] font-semibold text-ink">
       {children}
     </h2>
   );

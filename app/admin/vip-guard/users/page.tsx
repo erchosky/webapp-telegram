@@ -57,7 +57,7 @@ function TechnicalData({ telegramUserId }: { telegramUserId: number }) {
   return (
     <details className="text-xs text-muted">
       <summary className="cursor-pointer select-none hover:text-ink">Dato técnico</summary>
-      <p className="mt-1 rounded-md border border-borderSoft bg-black/15 px-2 py-1">Telegram ID: {telegramUserId}</p>
+      <p className="mt-1 rounded-md border border-borderSoft bg-panelSoft px-2 py-1">Telegram ID: {telegramUserId}</p>
     </details>
   );
 }
@@ -70,7 +70,7 @@ function ErrorNotice({ error, userId }: { error?: string; userId?: string }) {
   const canUnban = error?.includes("unban") || error?.startsWith("manual_");
 
   return (
-    <div className={`mb-4 flex flex-col gap-3 rounded-md border p-3 text-sm sm:flex-row sm:items-center sm:justify-between ${isDanger ? "border-danger/30 bg-danger/10 text-danger" : "border-amber-400/30 bg-amber-400/10 text-amber-200"}`}>
+    <div className={`mb-4 flex flex-col gap-3 rounded-md border p-3 text-sm sm:flex-row sm:items-center sm:justify-between ${isDanger ? "border-danger/30 bg-danger/10 text-danger" : "border-warning/30 bg-warning/10 text-warning"}`}>
       <span>{message}</span>
       {userId && canRetryInvite ? <ActionForm userId={userId} action="send_invite" label={dashboardTexts.labels.retryInvite} /> : null}
       {userId && canUnban ? <ActionForm userId={userId} action="unban" label={dashboardTexts.labels.unblock} /> : null}
@@ -106,7 +106,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <SectionHeader
         title={dashboardTexts.pages.usersTitle}
         description={dashboardTexts.pages.usersDescription}
-        action={<a href="/api/admin/users/export" className="inline-flex h-10 items-center rounded-md border border-borderSoft bg-panelSoft px-4 text-sm font-medium hover:bg-[#282828]">Exportar CSV</a>}
+        action={<a href="/api/admin/users/export" className="inline-flex h-10 items-center rounded-md border border-borderSoft bg-panelSoft px-4 text-sm font-medium hover:bg-borderSoft">Exportar CSV</a>}
       />
       <form method="get" className="mb-4 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
         <input type="hidden" name="status" value={selected === "all" ? "" : selected} />
@@ -116,7 +116,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       </form>
       <div className="mb-5 flex flex-wrap gap-2">
         {filters.filter(([value]) => (adminUserStatusValues as readonly string[]).includes(value)).map(([value, label]) => (
-          <Link key={value} href={filterHref(value)} className={`rounded-md px-3 py-2 text-sm ${selected === value ? "bg-accent text-black" : "border border-borderSoft bg-panel text-muted hover:text-ink"}`}>{label}</Link>
+          <Link key={value} href={filterHref(value)} aria-current={selected === value ? "true" : undefined} className={`rounded-md px-3 py-2 text-sm ${selected === value ? "border border-accent bg-tg-button font-semibold text-tg-buttonText" : "border border-borderSoft bg-panel text-muted hover:text-ink"}`}>{label}</Link>
         ))}
       </div>
       <ErrorNotice error={params.error} userId={isUuid(params.user) ? params.user : undefined} />
@@ -169,7 +169,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <div className="mt-3"><TechnicalData telegramUserId={user.telegram_user_id} /></div>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-borderSoft/70 bg-black/10 p-3 sm:grid-cols-3 lg:grid-cols-2">
+                <dl className="grid grid-cols-2 gap-3 rounded-lg border border-borderSoft/70 bg-panelSoft p-3 sm:grid-cols-3 lg:grid-cols-2">
                   <Field label={dashboardTexts.labels.expiresAt} value={fmt(typeof sub?.ends_at === "string" ? sub.ends_at : undefined)} highlight />
                   <Field label={dashboardTexts.labels.memberSince} value={fmt(user.first_subscription_at)} />
                   <Field label={dashboardTexts.labels.operational} value={operationalStatusLabel(user.operational_status)} />
@@ -189,7 +189,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
               </div>
 
               {user.internal_notes ? (
-                <div className="mt-4 rounded-md border border-borderSoft/70 bg-black/10 px-3 py-2 text-sm text-muted">
+                <div className="mt-4 rounded-md border border-borderSoft/70 bg-panelSoft px-3 py-2 text-sm text-muted">
                   <span className="text-xs uppercase tracking-[0.16em]">Nota</span>
                   <p className="mt-1 line-clamp-2">{user.internal_notes}</p>
                 </div>

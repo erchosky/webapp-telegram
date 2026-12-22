@@ -1,11 +1,11 @@
-import Link from "next/link";
 import { LayoutDashboard, Users, ScrollText, Settings, LogOut, ShieldCheck, Import, AlertTriangle } from "lucide-react";
 import { logoutAction, logoutAllSessionsAction } from "@/app/admin/actions";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
+import { NavLink } from "@/components/admin/nav-link";
 import { dashboardTexts } from "@/lib/dashboard/texts";
 
 const nav = [
-  { href: "/admin", label: dashboardTexts.nav.dashboard, icon: LayoutDashboard },
+  { href: "/admin/vip-guard", label: dashboardTexts.nav.dashboard, icon: LayoutDashboard },
   { href: "/admin/vip-guard/users", label: dashboardTexts.nav.users, icon: Users },
   { href: "/admin/vip-guard/migration", label: dashboardTexts.nav.migration, icon: Import },
   { href: "/admin/vip-guard/incidents", label: "Incidencias", icon: AlertTriangle },
@@ -31,10 +31,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
         <nav aria-label="Navegación principal" className="mt-3 flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] lg:mt-5 lg:grid lg:overflow-visible lg:pb-0">
           {nav.map(({href,label,icon:Icon}) => (
-            <Link key={href} href={href} className="flex min-h-11 min-w-fit items-center gap-2 rounded-md border border-borderSoft/70 bg-black/10 px-3 py-2 text-sm text-muted hover:bg-panelSoft hover:text-ink lg:border-transparent lg:bg-transparent">
+            <NavLink key={href} href={href} exact={href === "/admin/vip-guard"}>
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{label}</span>
-            </Link>
+            </NavLink>
           ))}
         </nav>
         <form action={logoutAction} className="mt-5 hidden lg:block">

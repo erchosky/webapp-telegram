@@ -7,20 +7,20 @@ import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 export const dynamic = "force-dynamic";
 
 const sections = [
-  ["/admin/webapp/marketplace", "Marketplace", "Crear, editar, ocultar, vender, archivar y gestionar imágenes."],
+  ["/admin/webapp/marketplace", "Productos", "Crear, editar, ocultar, vender, archivar y gestionar imágenes."],
   ["/admin/webapp/categories", "Categorías", "Crear, ordenar, ocultar y archivar categorías."],
   ["/admin/webapp/plans", "Planes", "Gestionar planes comerciales visibles en Supabase."],
   ["/admin/webapp/interests", "Intereses", "Revisar solicitudes y notas internas."],
   ["/admin/webapp/activity", "Actividad", "Auditar cambios, resultados y detalles administrativos."],
-  ["/admin/webapp/branding", "Branding", "Editar textos públicos de marca."],
-  ["/admin/webapp/home", "Home", "Editar contenido público de portada."],
+  ["/admin/webapp/branding", "Marca", "Editar textos públicos de marca."],
+  ["/admin/webapp/home", "Portada", "Editar contenido público de portada."],
 ] as const;
 
 const quickActions = [
   ["/admin/webapp/marketplace#new-product", "Nuevo producto"],
   ["/admin/webapp/categories#new-category", "Nueva categoría"],
-  ["/admin/webapp/home", "Editar Home"],
-  ["/admin/webapp/branding", "Editar Branding"],
+  ["/admin/webapp/home", "Editar portada"],
+  ["/admin/webapp/branding", "Editar marca"],
   ["/", "Ver MiniApp"],
 ] as const;
 
@@ -49,28 +49,28 @@ export default async function WebappAdminPage({ searchParams }: { searchParams: 
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm text-tg-hint">MiniApp pública, marketplace e intereses</p>
-          <h1 className="text-3xl font-bold">Dashboard WebApp</h1>
+          <h1 className="text-3xl font-bold">Resumen de la WebApp</h1>
         </div>
         <nav className="flex flex-wrap gap-2">
-          {quickActions.map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-card bg-tg-button px-3 py-2 text-sm font-semibold text-tg-buttonText">
+          {quickActions.map(([href, label], index) => (
+            <Link key={href} href={href} className={`rounded-card px-3 py-2 text-sm font-semibold ${index === 0 ? "bg-tg-button text-tg-buttonText" : "border border-borderSoft bg-panel text-ink hover:border-accent"}`}>
               {label}
             </Link>
           ))}
         </nav>
       </header>
       {process.env.NEXT_PUBLIC_ENABLE_PAYMENT_INTENTS === "true" ? (
-        <div className="rounded-card border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-700">
+        <div className="rounded-card border border-warning/30 bg-warning/10 p-4 text-sm text-warning">
           Payment intents está activo, pero todavía no hay bandeja completa de resolución manual. Mantén revisión externa hasta Phase 2/3.
         </div>
       ) : null}
       {dashboardError ? (
-        <p className="rounded-card bg-red-50 p-3 text-sm text-red-700">{dashboardError}</p>
+        <p className="rounded-card bg-danger/10 p-3 text-sm text-danger">{dashboardError}</p>
       ) : null}
-      {params.cleanup !== undefined ? <p className="rounded-card bg-emerald-50 p-3 text-sm text-emerald-800">Limpieza completada: {Number(params.cleanup) || 0} imágenes huérfanas eliminadas.</p> : null}
+      {params.cleanup !== undefined ? <p className="rounded-card bg-success/10 p-3 text-sm text-success">Limpieza completada: {Number(params.cleanup) || 0} imágenes huérfanas eliminadas.</p> : null}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Resumen rápido">
         {metrics.map(([label, value]) => (
-          <div key={label} className="rounded-card bg-tg-bg p-4 ring-1 ring-black/5">
+          <div key={label} className="rounded-card bg-tg-bg p-4 ring-1 ring-borderSoft">
             <p className="text-sm text-tg-hint">{label}</p>
             <p className="mt-2 text-3xl font-bold">{value}</p>
           </div>
@@ -78,16 +78,16 @@ export default async function WebappAdminPage({ searchParams }: { searchParams: 
       </section>
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map(([href, title, body]) => (
-          <Link key={href} href={href} className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+          <Link key={href} href={href} className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
             <h2 className="font-bold">{title}</h2>
             <p className="mt-1 text-sm text-tg-hint">{body}</p>
           </Link>
         ))}
       </section>
-      <section className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+      <section className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
         <h2 className="font-bold">Mantenimiento seguro de imágenes</h2>
         <p className="mt-1 text-sm text-tg-hint">Busca únicamente archivos creados por este CMS que ya no están referenciados. No toca contenido ajeno ni imágenes históricas aún vinculadas.</p>
-        <form action={cleanupOrphanedMarketplaceImages} className="mt-3"><ConfirmSubmitButton message="¿Revisar y eliminar imágenes huérfanas gestionadas por el CMS?" className="rounded-card border border-black/10 px-3 py-2 text-sm font-semibold">Limpiar imágenes huérfanas</ConfirmSubmitButton></form>
+        <form action={cleanupOrphanedMarketplaceImages} className="mt-3"><ConfirmSubmitButton message="¿Revisar y eliminar imágenes huérfanas gestionadas por el CMS?" className="rounded-card border border-borderSoft px-3 py-2 text-sm font-semibold">Limpiar imágenes huérfanas</ConfirmSubmitButton></form>
       </section>
     </main>
   );

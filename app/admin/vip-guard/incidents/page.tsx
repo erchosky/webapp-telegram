@@ -18,7 +18,7 @@ function IncidentStatusForm({ id, status, label }: { id: string; status: string;
     <form action={incidentAction} className="flex flex-col gap-2 sm:flex-row">
       <input type="hidden" name="incidentId" value={id} />
       <input type="hidden" name="status" value={status} />
-      <input name="resolutionNote" placeholder="Nota opcional" className="min-h-10 rounded-md border border-borderSoft bg-black/20 px-3 text-sm" />
+      <input name="resolutionNote" placeholder="Nota opcional" className="min-h-10 rounded-md border border-borderSoft bg-panelSoft px-3 text-sm" />
       <Button size="sm" variant="secondary">{label}</Button>
     </form>
   );
@@ -83,7 +83,7 @@ export default async function IncidentsPage({ searchParams }: { searchParams: Pr
                   <p className="mt-1 text-xs text-muted">Creada: {fmt(incident.created_at)} · Resuelta: {fmt(incident.resolved_at)}</p>
                   <details className="mt-3 text-xs text-muted">
                     <summary className="cursor-pointer hover:text-ink">metadata</summary>
-                    <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-black/20 p-3">{JSON.stringify(incident.metadata ?? {}, null, 2)}</pre>
+                    <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-md bg-panelSoft p-3">{JSON.stringify(incident.metadata ?? {}, null, 2)}</pre>
                   </details>
                 </div>
                 <div className="flex flex-wrap gap-2">

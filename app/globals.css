@@ -7,11 +7,69 @@
   --tg-theme-bg-color: #ffffff;
   --tg-theme-secondary-bg-color: #f4f4f5;
   --tg-theme-text-color: #0f0f0f;
-  --tg-theme-hint-color: #707579;
-  --tg-theme-link-color: #2481cc;
-  --tg-theme-button-color: #2481cc;
+  --tg-theme-hint-color: #5c6166;
+  --tg-theme-link-color: #1a6aa8;
+  --tg-theme-button-color: #1a6aa8;
   --tg-theme-button-text-color: #ffffff;
-  --tg-theme-destructive-text-color: #df3f40;
+  --tg-theme-destructive-text-color: #b8282a;
+
+  --ui-panel: var(--tg-theme-bg-color);
+  --ui-panel-soft: var(--tg-theme-secondary-bg-color);
+  --ui-ink: var(--tg-theme-text-color);
+  --ui-muted: color-mix(in srgb, var(--tg-theme-hint-color) 78%, var(--tg-theme-text-color));
+  --ui-border: color-mix(in srgb, var(--tg-theme-text-color) 13%, var(--tg-theme-bg-color));
+  --ui-accent: var(--tg-theme-link-color);
+  --ui-danger: var(--tg-theme-destructive-text-color);
+  /* Mezclados con el texto para que se lean en temas claros y oscuros. */
+  --ui-success: color-mix(in srgb, #15a04a 60%, var(--tg-theme-text-color));
+  --ui-warning: color-mix(in srgb, #d98200 55%, var(--tg-theme-text-color));
+}
+
+/* Panel de administración: se abre en un navegador, sin tema de Telegram. */
+.admin {
+  --tg-theme-bg-color: #ffffff;
+  --tg-theme-secondary-bg-color: #f3f5f7;
+  --tg-theme-text-color: #17212b;
+  --tg-theme-hint-color: #56636f;
+  --tg-theme-link-color: #17629c;
+  --tg-theme-button-color: #17629c;
+  --tg-theme-button-text-color: #ffffff;
+  --tg-theme-destructive-text-color: #b3261e;
+  --ui-panel: #ffffff;
+  --ui-panel-soft: #f3f5f7;
+  --ui-ink: #17212b;
+  --ui-muted: #56636f;
+  --ui-border: #dbe1e6;
+  --ui-accent: #17629c;
+  --ui-danger: #b3261e;
+  --ui-success: #1b7040;
+  --ui-warning: #875000;
+  min-height: 100vh;
+  background-color: var(--ui-panel-soft);
+  color: var(--ui-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .admin {
+    --tg-theme-bg-color: #1b2733;
+    --tg-theme-secondary-bg-color: #131c25;
+    --tg-theme-text-color: #eef2f5;
+    --tg-theme-hint-color: #a3b1bd;
+    --tg-theme-link-color: #7cc0f5;
+    --tg-theme-button-color: #7cc0f5;
+    --tg-theme-button-text-color: #0d1820;
+    --tg-theme-destructive-text-color: #ff9a92;
+    --ui-panel: #1b2733;
+    --ui-panel-soft: #131c25;
+    --ui-ink: #eef2f5;
+    --ui-muted: #a3b1bd;
+    --ui-border: #30404e;
+    --ui-accent: #7cc0f5;
+    --ui-danger: #ff9a92;
+    --ui-success: #7bd69c;
+    --ui-warning: #f2c063;
+    color-scheme: dark;
+  }
 }
 
 html,
@@ -24,4 +82,23 @@ body {
   color: var(--tg-theme-text-color);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.admin :where(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea) {
+  background-color: var(--ui-panel);
+  color: var(--ui-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

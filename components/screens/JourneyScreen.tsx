@@ -35,7 +35,7 @@ export function JourneyScreen({
             {firstName ? `Hola, ${firstName}` : "Hola"}
           </p>
           <h1 className="text-3xl font-bold leading-tight">
-            Tu {appConfig.brand.productName.toLowerCase()} con {appConfig.brand.creatorName}.
+            {appConfig.brand.productName} con {appConfig.brand.creatorName}
           </h1>
           <p className="text-sm leading-relaxed text-tg-hint">
             Revisa tu acceso, mira lo que está disponible y escríbeme con el mensaje preparado, sin vueltas.
@@ -48,7 +48,7 @@ export function JourneyScreen({
               <CardTitle>{status.title}</CardTitle>
               <p className="mt-1 text-sm leading-relaxed text-tg-hint">{status.body}</p>
             </div>
-            <span className="shrink-0 rounded-full bg-tg-bg px-2.5 py-1 text-xs font-semibold text-tg-button ring-1 ring-black/5">
+            <span className="shrink-0 rounded-full bg-tg-bg px-2.5 py-1 text-xs font-semibold text-tg-button ring-1 ring-borderSoft">
               {status.badge}
             </span>
           </div>
@@ -116,7 +116,7 @@ function QuickAction({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card bg-tg-bg p-2 text-center text-xs font-semibold shadow-sm ring-1 ring-black/10 transition active:scale-[0.99]"
+      className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-card bg-tg-bg p-2 text-center text-xs font-semibold shadow-sm ring-1 ring-borderSoft transition active:scale-[0.99]"
     >
       <span className="text-tg-button">{icon}</span>
       <span>{label}</span>

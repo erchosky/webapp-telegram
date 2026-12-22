@@ -36,23 +36,23 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
     <main className="mx-auto max-w-6xl space-y-5 p-6">
       <Link href="/admin/webapp" className="text-sm text-tg-button">WebApp</Link>
       <PageHeader title="Intereses" description="Solicitudes del marketplace para revisar y cerrar manualmente." />
-      {error && <p className="rounded-card bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      <form method="get" className="grid gap-3 rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5 md:grid-cols-3">
-        <label className="text-sm"><span className="mb-1 block font-medium">Buscar usuario o mensaje</span><input name="q" defaultValue={params.q ?? ""} maxLength={100} className="w-full rounded-card border border-black/10 p-2" /></label>
+      {error && <p className="rounded-card bg-danger/10 p-3 text-sm text-danger">{error}</p>}
+      <form method="get" className="grid gap-3 rounded-card bg-panel p-4 ring-1 ring-borderSoft md:grid-cols-3">
+        <label className="text-sm"><span className="mb-1 block font-medium">Buscar usuario o mensaje</span><input name="q" defaultValue={params.q ?? ""} maxLength={100} className="w-full rounded-card border border-borderSoft p-2" /></label>
         <FilterSelect name="category" label="Categoría histórica" value={params.category} rows={categoryRows.data} />
         <FilterSelect name="item" label="Artículo" value={params.item} rows={itemRows.data} />
-        <label className="text-sm"><span className="mb-1 block font-medium">Desde</span><input name="from" type="date" defaultValue={params.from ?? ""} className="w-full rounded-card border border-black/10 p-2" /></label>
-        <label className="text-sm"><span className="mb-1 block font-medium">Hasta</span><input name="to" type="date" defaultValue={params.to ?? ""} className="w-full rounded-card border border-black/10 p-2" /></label>
+        <label className="text-sm"><span className="mb-1 block font-medium">Desde</span><input name="from" type="date" defaultValue={params.from ?? ""} className="w-full rounded-card border border-borderSoft p-2" /></label>
+        <label className="text-sm"><span className="mb-1 block font-medium">Hasta</span><input name="to" type="date" defaultValue={params.to ?? ""} className="w-full rounded-card border border-borderSoft p-2" /></label>
         {selected !== "all" ? <input type="hidden" name="status" value={selected} /> : null}
-        <div className="flex items-end gap-2"><button className="min-h-11 rounded-card bg-tg-button px-4 py-2 font-semibold text-tg-buttonText">Filtrar</button><Link href="/admin/webapp/interests" className="min-h-11 rounded-card border border-black/10 px-4 py-2">Limpiar</Link></div>
+        <div className="flex items-end gap-2"><button className="min-h-11 rounded-card bg-tg-button px-4 py-2 font-semibold text-tg-buttonText">Filtrar</button><Link href="/admin/webapp/interests" className="min-h-11 rounded-card border border-borderSoft px-4 py-2">Limpiar</Link></div>
       </form>
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-tg-hint"><span>{result.count} solicitudes · página {page} de {pageCount}</span><a href={exportHref(params, selected)} className="rounded-card border border-black/10 bg-tg-bg px-3 py-2 font-semibold text-tg-button">Exportar CSV filtrado</a></div>
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-tg-hint"><span>{result.count} solicitudes · página {page} de {pageCount}</span><a href={exportHref(params, selected)} className="rounded-card border border-borderSoft bg-tg-bg px-3 py-2 font-semibold text-tg-button">Exportar CSV filtrado</a></div>
       <nav className="flex flex-wrap gap-2 text-sm">
         {filters.map(([value, label]) => (
           <Link
             key={value}
             href={filterHref(value, params)}
-            className={`rounded-card border border-black/10 px-3 py-2 ${selected === value ? "bg-tg-button text-tg-buttonText" : "bg-tg-bg text-tg-hint"}`}
+            className={`rounded-card border border-borderSoft px-3 py-2 ${selected === value ? "bg-tg-button text-tg-buttonText" : "bg-tg-bg text-tg-hint"}`}
           >
             {label}
           </Link>
@@ -67,7 +67,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
           const username = row.telegram_username as string | null;
           const displayUser = (row.user_name as string | null) || (username ? `@${username}` : "Usuario sin nombre");
           return (
-            <article key={row.id as string} className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+            <article key={row.id as string} className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -93,13 +93,13 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
                   <QuickInterestAction id={row.id as string} status="cancelled" notes={(row.internal_notes as string) ?? ""} label="Cancelar" confirm="¿Cancelar este interés?" />
                 </div>
               </div>
-              <details className="mt-4 rounded-card bg-tg-bg p-3 ring-1 ring-black/5">
+              <details className="mt-4 rounded-card bg-tg-bg p-3 ring-1 ring-borderSoft">
                 <summary className="cursor-pointer text-sm font-semibold text-tg-button">Editar estado y nota</summary>
                 <form action={updateInterest} className="mt-3 grid gap-3 md:grid-cols-4">
                   <input type="hidden" name="id" value={row.id as string} />
                   <label className="block text-sm">
                     <span className="mb-1 block font-medium">Estado</span>
-                    <select name="status" defaultValue={(row.status as string) ?? "seen"} className="w-full rounded-card border border-black/10 p-2">
+                    <select name="status" defaultValue={(row.status as string) ?? "seen"} className="w-full rounded-card border border-borderSoft p-2">
                       <option value="requested">Solicitado</option>
                       <option value="seen">Contactado</option>
                       <option value="in_review">En revisión</option>
@@ -113,7 +113,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
                       name="internal_notes"
                       defaultValue={(row.internal_notes as string) ?? ""}
                       placeholder="Notas internas"
-                      className="w-full rounded-card border border-black/10 p-2"
+                      className="w-full rounded-card border border-borderSoft p-2"
                     />
                   </label>
                   <button className="rounded-card bg-tg-button px-3 py-2 font-semibold text-tg-buttonText">Actualizar</button>
@@ -124,7 +124,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
         })}
         {rows.length === 0 ? <EmptyState title="Sin intereses en este filtro" body="Cuando llegue una solicitud del marketplace aparecerá aquí." /> : null}
       </section>
-      <nav className="flex items-center justify-between text-sm"><span>Página {page} de {pageCount}</span><div className="flex gap-2">{page > 1 ? <Link href={pageHref(params, selected, page - 1)} className="rounded-card border border-black/10 px-3 py-2">Anterior</Link> : null}{page < pageCount ? <Link href={pageHref(params, selected, page + 1)} className="rounded-card border border-black/10 px-3 py-2">Siguiente</Link> : null}</div></nav>
+      <nav className="flex items-center justify-between text-sm"><span>Página {page} de {pageCount}</span><div className="flex gap-2">{page > 1 ? <Link href={pageHref(params, selected, page - 1)} className="rounded-card border border-borderSoft px-3 py-2">Anterior</Link> : null}{page < pageCount ? <Link href={pageHref(params, selected, page + 1)} className="rounded-card border border-borderSoft px-3 py-2">Siguiente</Link> : null}</div></nav>
     </main>
   );
 }
@@ -149,7 +149,7 @@ function Field({ label, value }: { label: React.ReactNode; value: React.ReactNod
 
 function TextBlock({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
   return (
-    <div className="rounded-card bg-tg-bg p-3 text-sm ring-1 ring-black/5">
+    <div className="rounded-card bg-tg-bg p-3 text-sm ring-1 ring-borderSoft">
       <p className="text-xs font-semibold uppercase text-tg-hint">{label}</p>
       <p className={`mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-words ${mono ? "font-mono text-xs" : ""}`}>{value}</p>
     </div>
@@ -164,12 +164,12 @@ function StatusBadge({ status }: { status: string }) {
     resolved: "Cerrado",
     cancelled: "Cancelado",
   }[status] ?? status;
-  const tone = status === "requested" ? "bg-amber-100 text-amber-800" : status === "resolved" ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-700";
+  const tone = status === "requested" ? "bg-warning/10 text-warning" : status === "resolved" ? "bg-success/10 text-success" : "bg-panelSoft text-muted";
   return <span className={`rounded-full px-2 py-1 text-xs font-semibold ${tone}`}>{label}</span>;
 }
 
 function QuickInterestAction({ id, status, notes, label, confirm }: { id: string; status: string; notes: string; label: string; confirm?: string }) {
-  const className = "rounded-card border border-black/10 bg-tg-bg px-3 py-2 text-sm font-semibold";
+  const className = "rounded-card border border-borderSoft bg-tg-bg px-3 py-2 text-sm font-semibold";
   return (
     <form action={updateInterest}>
       <input type="hidden" name="id" value={id} />
@@ -190,7 +190,7 @@ function TelegramContact({ username, id }: { username?: string | null; id: unkno
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-card border border-dashed border-black/20 bg-tg-bg p-4 text-sm">
+    <div className="rounded-card border border-dashed border-borderSoft bg-tg-bg p-4 text-sm">
       <p className="font-semibold">{title}</p>
       <p className="mt-1 text-tg-hint">{body}</p>
     </div>
@@ -229,7 +229,7 @@ function filterParams(current: InterestParams) {
 }
 
 function FilterSelect({ name, label, value, rows }: { name: string; label: string; value?: string; rows: Record<string, unknown>[] }) {
-  return <label className="text-sm"><span className="mb-1 block font-medium">{label}</span><select name={name} defaultValue={value ?? ""} className="w-full rounded-card border border-black/10 p-2"><option value="">Todos</option>{rows.map((row) => <option key={row.id as string} value={row.id as string}>{String(row.title ?? "Sin título")}{row.status === "archived" ? " (archivado)" : ""}</option>)}</select></label>;
+  return <label className="text-sm"><span className="mb-1 block font-medium">{label}</span><select name={name} defaultValue={value ?? ""} className="w-full rounded-card border border-borderSoft p-2"><option value="">Todos</option>{rows.map((row) => <option key={row.id as string} value={row.id as string}>{String(row.title ?? "Sin título")}{row.status === "archived" ? " (archivado)" : ""}</option>)}</select></label>;
 }
 
 function fmtDate(value?: string | null) {

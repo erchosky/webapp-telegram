@@ -33,17 +33,17 @@ function Action({ userId, action, children, primary = false }: { userId: string;
 
 function CustomActivation({ userId }: { userId: string }) {
   return (
-    <form action={userAction} className="mt-3 grid gap-3 rounded-md border border-borderSoft bg-black/10 p-3 sm:grid-cols-[8rem_1fr_auto] sm:items-end">
+    <form action={userAction} className="mt-3 grid gap-3 rounded-md border border-borderSoft bg-panelSoft p-3 sm:grid-cols-[8rem_1fr_auto] sm:items-end">
       <input type="hidden" name="userId" value={userId} />
       <input type="hidden" name="action" value="activate_custom" />
       <input type="hidden" name="returnTo" value={`/admin/vip-guard/users/${userId}`} />
       <label className="text-xs text-muted">
         Días
-        <input name="customDays" type="number" min={1} max={730} placeholder="37" className="mt-1 block w-full rounded-md border border-borderSoft bg-black/20 px-3 py-2 text-sm text-ink outline-none focus:border-accent" />
+        <input name="customDays" type="number" min={1} max={730} placeholder="37" className="mt-1 block w-full rounded-md border border-borderSoft bg-panelSoft px-3 py-2 text-sm text-ink outline-none focus:border-accent" />
       </label>
       <label className="text-xs text-muted">
         O fecha exacta de fin
-        <input name="customEndsAt" type="datetime-local" className="mt-1 block w-full rounded-md border border-borderSoft bg-black/20 px-3 py-2 text-sm text-ink outline-none focus:border-accent" />
+        <input name="customEndsAt" type="datetime-local" className="mt-1 block w-full rounded-md border border-borderSoft bg-panelSoft px-3 py-2 text-sm text-ink outline-none focus:border-accent" />
       </label>
       <Button size="sm" variant="secondary">Validar personalizado</Button>
       <p className="text-xs text-muted sm:col-span-3">Si rellenas fecha exacta, se usa esa fecha. Si no, se usan los días personalizados.</p>
@@ -59,7 +59,7 @@ function CancelSubscriptionForm({ userId }: { userId: string }) {
       <input type="hidden" name="returnTo" value={`/admin/vip-guard/users/${userId}`} />
       <label className="text-xs text-muted">
         Escribe CANCELAR
-        <input name="cancel_confirmation" className="ml-2 w-28 rounded-md border border-borderSoft bg-black/20 px-2 py-1 text-xs text-ink" placeholder="CANCELAR" />
+        <input name="cancel_confirmation" className="ml-2 w-28 rounded-md border border-borderSoft bg-panelSoft px-2 py-1 text-xs text-ink" placeholder="CANCELAR" />
       </label>
       <Button size="sm" variant="danger">{dashboardTexts.labels.cancel}</Button>
     </form>
@@ -68,7 +68,7 @@ function CancelSubscriptionForm({ userId }: { userId: string }) {
 
 function DetailItem({ label, value, accent = false }: { label: string; value: React.ReactNode; accent?: boolean }) {
   return (
-    <div className="rounded-lg border border-borderSoft/70 bg-black/10 p-3">
+    <div className="rounded-lg border border-borderSoft/70 bg-panelSoft p-3">
       <dt className="text-[0.7rem] uppercase tracking-[0.16em] text-muted">{label}</dt>
       <dd className={`mt-1 text-sm ${accent ? "font-semibold text-accent" : "text-ink"}`}>{value}</dd>
     </div>
@@ -86,7 +86,7 @@ function Alert({
 }) {
   const classes = tone === "danger"
     ? "border-danger/30 bg-danger/10 text-danger"
-    : "border-amber-400/30 bg-amber-400/10 text-amber-200";
+    : "border-warning/30 bg-warning/10 text-warning";
   return (
     <div className={`mb-4 flex flex-col gap-3 rounded-lg border p-4 text-sm sm:flex-row sm:items-center sm:justify-between ${classes}`}>
       <span>{children}</span>
@@ -259,7 +259,7 @@ export default async function UserDetail({
             <div className="mt-4 flex flex-wrap gap-2">{primaryActions}</div>
             {accessStatus === "pending_validation" ? <CustomActivation userId={id} /> : null}
             {inviteResult.error ? <p className="mt-4 text-sm text-danger">No se pudo cargar la invitación vigente. Consulta logs e inténtalo de nuevo.</p> : null}
-            {inviteResult.data ? <div className="mt-4 rounded-md border border-borderSoft bg-black/10 p-3"><p className="text-sm font-medium">Invitación vigente</p><p className="mt-1 text-xs text-muted">Caduca {date(inviteResult.data.expire_at, true)}{inviteResult.data.delivery_error ? " · el envío automático falló; puedes copiarla y entregarla por el canal verificado" : ""}</p><div className="mt-3 flex flex-wrap items-center gap-2"><code className="max-w-full flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-xs">{inviteResult.data.invite_link}</code><CopyValueButton value={inviteResult.data.invite_link} label="Copiar invitación" /></div></div> : null}
+            {inviteResult.data ? <div className="mt-4 rounded-md border border-borderSoft bg-panelSoft p-3"><p className="text-sm font-medium">Invitación vigente</p><p className="mt-1 text-xs text-muted">Caduca {date(inviteResult.data.expire_at, true)}{inviteResult.data.delivery_error ? " · el envío automático falló; puedes copiarla y entregarla por el canal verificado" : ""}</p><div className="mt-3 flex flex-wrap items-center gap-2"><code className="max-w-full flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-xs">{inviteResult.data.invite_link}</code><CopyValueButton value={inviteResult.data.invite_link} label="Copiar invitación" /></div></div> : null}
           </Card>
 
           <Card>
@@ -275,7 +275,7 @@ export default async function UserDetail({
                 nowIso={nowIso}
               />
             ) : (
-              <p className="mt-4 rounded-md border border-borderSoft bg-black/10 p-3 text-sm text-muted">Este usuario todavía no tiene suscripción. Valida o renueva primero para crear una caducidad.</p>
+              <p className="mt-4 rounded-md border border-borderSoft bg-panelSoft p-3 text-sm text-muted">Este usuario todavía no tiene suscripción. Valida o renueva primero para crear una caducidad.</p>
             )}
           </Card>
 
@@ -296,11 +296,11 @@ export default async function UserDetail({
               <input type="hidden" name="userId" value={id} />
               <label className="block text-sm">
                 Notas internas
-                <textarea name="internalNotes" defaultValue={user.internal_notes ?? ""} rows={7} placeholder="Pagos, acuerdos, contexto personal, próxima renovación…" className="mt-1 block w-full rounded-md border border-borderSoft bg-black/20 px-3 py-2 outline-none focus:border-accent" />
+                <textarea name="internalNotes" defaultValue={user.internal_notes ?? ""} rows={7} placeholder="Pagos, acuerdos, contexto personal, próxima renovación…" className="mt-1 block w-full rounded-md border border-borderSoft bg-panelSoft px-3 py-2 outline-none focus:border-accent" />
               </label>
               <label className="block text-sm">
                 Etiquetas separadas por comas
-                <input name="tags" defaultValue={(user.tags ?? []).join(", ")} placeholder="VIP Antiguo, Amigo, Regalo" className="mt-1 block w-full rounded-md border border-borderSoft bg-black/20 px-3 py-2 outline-none focus:border-accent" />
+                <input name="tags" defaultValue={(user.tags ?? []).join(", ")} placeholder="VIP Antiguo, Amigo, Regalo" className="mt-1 block w-full rounded-md border border-borderSoft bg-panelSoft px-3 py-2 outline-none focus:border-accent" />
               </label>
               <Button>Guardar ficha</Button>
             </form>
@@ -314,7 +314,7 @@ export default async function UserDetail({
               {(referralResult.data ?? []).map((item) => {
                 const isReferred = item.referred_user_id === id;
                 return (
-                  <div key={item.id} className="rounded-lg border border-borderSoft bg-black/10 p-3 text-sm">
+                  <div key={item.id} className="rounded-lg border border-borderSoft bg-panelSoft p-3 text-sm">
                     <p>{isReferred ? "Vino referido por" : "Ha referido a"} <span className="font-medium text-ink">{referralName(isReferred ? item.referrer_user_id : item.referred_user_id)}</span></p>
                     <p className="mt-1 text-xs text-muted">{date(item.created_at, true)}</p>
                   </div>
@@ -327,7 +327,7 @@ export default async function UserDetail({
                 <summary className="cursor-pointer hover:text-ink">Ver recompensas</summary>
                 <div className="mt-3 space-y-2">
                   {rewardsResult.data.map((reward) => (
-                    <p key={reward.id} className="rounded-md border border-borderSoft bg-black/10 p-2">
+                    <p key={reward.id} className="rounded-md border border-borderSoft bg-panelSoft p-2">
                       {reward.status} · +{reward.reward_days} días · {date(reward.applied_at ?? reward.created_at, true)}
                     </p>
                   ))}
@@ -344,7 +344,7 @@ export default async function UserDetail({
             <div className="mt-4 space-y-3">
               {incidentsLoadError ? <p className="rounded-md border border-danger/30 bg-danger/10 p-3 text-sm text-danger">{incidentsLoadError}</p> : null}
               {incidents.map((incident) => (
-                <div key={incident.id} className="rounded-lg border border-borderSoft bg-black/10 p-3">
+                <div key={incident.id} className="rounded-lg border border-borderSoft bg-panelSoft p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{incident.title}</span>
                     <span className="rounded-full border border-borderSoft px-2 py-0.5 text-xs text-muted">{incident.status}</span>
@@ -368,7 +368,7 @@ export default async function UserDetail({
                   {event.metadata ? (
                     <details className="mt-1 text-xs text-muted">
                       <summary className="cursor-pointer hover:text-ink">metadata</summary>
-                      <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded bg-black/20 p-2">{JSON.stringify(event.metadata, null, 2)}</pre>
+                      <pre className="mt-1 max-h-56 overflow-auto whitespace-pre-wrap rounded bg-panelSoft p-2">{JSON.stringify(event.metadata, null, 2)}</pre>
                     </details>
                   ) : null}
                 </div>

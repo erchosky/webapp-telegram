@@ -52,7 +52,7 @@ function browserLabel(userAgent?: string | null) {
 function Notice({ tone, title, children }: { tone: "danger" | "warning" | "accent"; title: string; children: React.ReactNode }) {
   const classes = {
     danger: "border-danger/40 bg-danger/10 text-danger",
-    warning: "border-amber-400/30 bg-amber-400/10 text-amber-300",
+    warning: "border-warning/30 bg-warning/10 text-warning",
     accent: "border-accent/30 bg-accent/10 text-accent"
   };
   return (
@@ -166,7 +166,7 @@ export default async function Dashboard() {
               const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.telegram_username || String(user.telegram_user_id);
               const isExpulsion = ["expulsion_failed", "unban_failed", "expulsion_pending"].includes(user.operational_status);
               return (
-                <div key={user.id} className="rounded-lg border border-borderSoft bg-black/10 p-4">
+                <div key={user.id} className="rounded-lg border border-borderSoft bg-panelSoft p-4">
                   <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                     <div>
                       <p className="font-medium">{name}</p>
@@ -211,7 +211,7 @@ export default async function Dashboard() {
               if (!user) return null;
               const name = [user?.first_name, user?.last_name].filter(Boolean).join(" ") || user?.telegram_username || "Usuario";
               return (
-                <div key={subscription.id} className="flex flex-col gap-3 rounded-lg border border-borderSoft bg-black/10 p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div key={subscription.id} className="flex flex-col gap-3 rounded-lg border border-borderSoft bg-panelSoft p-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-medium">{name}</p>
                     <p className="text-sm text-muted">Caduca {fmt(subscription.ends_at)}</p>
@@ -235,7 +235,7 @@ export default async function Dashboard() {
             </div>
             <div className="flex flex-wrap gap-2">
               <form action={logoutOtherSessionsAction}>
-                <ConfirmSubmitButton message="¿Cerrar las otras sesiones admin activas?" className="min-h-10 rounded-md border border-borderSoft bg-tg-secondaryBg px-3 py-2 text-sm font-medium text-ink hover:bg-[#282828]">Cerrar otras</ConfirmSubmitButton>
+                <ConfirmSubmitButton message="¿Cerrar las otras sesiones admin activas?" className="min-h-10 rounded-md border border-borderSoft bg-panel px-3 py-2 text-sm font-medium text-ink hover:bg-borderSoft">Cerrar otras</ConfirmSubmitButton>
               </form>
               <form action={logoutAllSessionsAction}>
                 <ConfirmSubmitButton message="¿Cerrar todas las sesiones admin, incluida esta?" className="min-h-10 rounded-md border border-danger/30 bg-danger/15 px-3 py-2 text-sm font-medium text-danger hover:bg-danger/25">Cerrar todas</ConfirmSubmitButton>
@@ -244,7 +244,7 @@ export default async function Dashboard() {
           </div>
           <div className="mt-4 space-y-3">
             {sessions.data?.map((session) => (
-              <div key={session.id} className="rounded-lg border border-borderSoft bg-black/10 p-3 text-sm">
+              <div key={session.id} className="rounded-lg border border-borderSoft bg-panelSoft p-3 text-sm">
                 <p className="font-medium">{browserLabel(session.user_agent)} {session.id === currentSessionId ? <span className="text-accent">· sesión actual</span> : null}</p>
                 <p className="mt-1 text-xs text-muted">Login: {fmt(session.created_at)}</p>
                 <p className="text-xs text-muted">Última actividad: {session.last_seen_at ? fmt(session.last_seen_at) : "—"} · Expira: {fmt(session.expires_at)}</p>

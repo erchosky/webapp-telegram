@@ -13,6 +13,17 @@ export function formatCurrency(value: number) {
   }).format(value);
 }
 
+/** Importe con su moneda: 12 € o 18,50 €. */
+export function formatPrice(value: unknown, currency: unknown = "EUR") {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return String(value);
+  return new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: String(currency ?? "EUR"),
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
+}
+
 export function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }

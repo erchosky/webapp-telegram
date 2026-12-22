@@ -20,20 +20,20 @@ export default async function CategoriesPage() {
     <main className="mx-auto max-w-5xl space-y-5 p-6">
       <Link href="/admin/webapp" className="text-sm text-tg-button">WebApp</Link>
       <PageHeader title="Categorías" description="Orden y visibilidad de las secciones del catálogo." />
-      {error && <p className="rounded-card bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      <section id="new-category" className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+      {error && <p className="rounded-card bg-danger/10 p-3 text-sm text-danger">{error}</p>}
+      <section id="new-category" className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
         <h2 className="font-semibold">Crear categoría</h2>
         <p className="mt-1 text-sm text-tg-hint">Usa un slug corto en minúsculas para mantener URLs y payloads estables.</p>
         <CategoryForm />
       </section>
-      <section className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+      <section className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="font-semibold">Listado</h2>
           <span className="text-sm text-tg-hint">{rows.length} activas/no archivadas</span>
         </div>
         <div className="space-y-3">
           {rows.map((row) => (
-            <article key={row.id as string} className="rounded-card bg-tg-bg p-3 ring-1 ring-black/5">
+            <article key={row.id as string} className="rounded-card bg-tg-bg p-3 ring-1 ring-borderSoft">
               <div className="grid gap-3 lg:grid-cols-[1fr_1fr_7rem_5rem_auto] lg:items-center">
                 <Field label="Nombre" value={row.title as string} />
                 <Field label="Slug" value={<code className="break-all text-xs">{row.slug as string}</code>} />
@@ -42,7 +42,7 @@ export default async function CategoriesPage() {
                 <form action={deleteRow} className="lg:text-right">
                   <input type="hidden" name="table" value="marketplace_categories" />
                   <input type="hidden" name="id" value={row.id as string} />
-                  <ConfirmSubmitButton message="¿Archivar esta categoría?" className="rounded-card border border-red-200 px-3 py-2 text-sm font-semibold text-tg-destructive">Archivar</ConfirmSubmitButton>
+                  <ConfirmSubmitButton message="¿Archivar esta categoría?" className="rounded-card border border-danger/30 px-3 py-2 text-sm font-semibold text-tg-destructive">Archivar</ConfirmSubmitButton>
                 </form>
               </div>
               <details className="mt-3">
@@ -65,7 +65,7 @@ export default async function CategoriesPage() {
           {rows.length === 0 ? <EmptyState title="Sin categorías" body="Crea una categoría para agrupar los productos del marketplace." /> : null}
         </div>
       </section>
-      {archived.length > 0 ? <section className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5"><h2 className="font-semibold">Archivadas</h2><p className="mt-1 text-sm text-tg-hint">Se restauran como borrador para evitar una publicación accidental.</p><div className="mt-3 space-y-2">{archived.map((row) => <article key={row.id as string} className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-tg-bg p-3"><span>{row.title as string}</span><form action={restoreRow}><input type="hidden" name="table" value="marketplace_categories" /><input type="hidden" name="id" value={row.id as string} /><Button variant="secondary" pendingText="Restaurando...">Restaurar como borrador</Button></form></article>)}</div></section> : null}
+      {archived.length > 0 ? <section className="rounded-card bg-panel p-4 ring-1 ring-borderSoft"><h2 className="font-semibold">Archivadas</h2><p className="mt-1 text-sm text-tg-hint">Se restauran como borrador para evitar una publicación accidental.</p><div className="mt-3 space-y-2">{archived.map((row) => <article key={row.id as string} className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-tg-bg p-3"><span>{row.title as string}</span><form action={restoreRow}><input type="hidden" name="table" value="marketplace_categories" /><input type="hidden" name="id" value={row.id as string} /><Button variant="secondary" pendingText="Restaurando...">Restaurar como borrador</Button></form></article>)}</div></section> : null}
     </main>
   );
 }
@@ -105,13 +105,13 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
 
 function StatusBadge({ status }: { status: string }) {
   const label = { published: "Visible", hidden: "Oculta", draft: "Borrador", archived: "Archivada" }[status] ?? status;
-  const tone = status === "published" ? "bg-emerald-100 text-emerald-800" : "bg-zinc-200 text-zinc-700";
+  const tone = status === "published" ? "bg-success/10 text-success" : "bg-panelSoft text-muted";
   return <span className={`rounded-full px-2 py-1 text-xs font-semibold ${tone}`}>{label}</span>;
 }
 
 function EmptyState({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-card border border-dashed border-black/20 bg-tg-bg p-4 text-sm">
+    <div className="rounded-card border border-dashed border-borderSoft bg-tg-bg p-4 text-sm">
       <p className="font-semibold">{title}</p>
       <p className="mt-1 text-tg-hint">{body}</p>
     </div>
@@ -123,7 +123,7 @@ function Input(props: React.InputHTMLAttributes<HTMLInputElement> & { label: str
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium">{label}</span>
-      <input {...rest} placeholder={label} className="w-full rounded-card border border-black/10 p-2" />
+      <input {...rest} placeholder={label} className="w-full rounded-card border border-borderSoft p-2" />
     </label>
   );
 }
@@ -132,7 +132,7 @@ function Select({ name, defaultValue }: { name: string; defaultValue?: string })
   return (
     <label className="block text-sm">
       <span className="mb-1 block font-medium">Estado</span>
-      <select name={name} defaultValue={defaultValue} className="w-full rounded-card border border-black/10 p-2">
+      <select name={name} defaultValue={defaultValue} className="w-full rounded-card border border-borderSoft p-2">
         <option value="published">Visible</option>
         <option value="hidden">Oculta</option>
         <option value="draft">Borrador</option>

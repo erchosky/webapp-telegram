@@ -102,7 +102,7 @@ export function RenewScreen({
               onClick={() => setSelectedPlanId(plan.id)}
               className={cn(
                 "w-full rounded-card p-3 text-left ring-1 transition",
-                plan.highlighted ? "bg-tg-secondaryBg ring-tg-button/30" : "bg-tg-bg ring-black/10",
+                plan.highlighted ? "bg-tg-secondaryBg ring-tg-button/30" : "bg-tg-bg ring-borderSoft",
                 selectedPlanId === plan.id && "ring-2 ring-tg-button",
               )}
             >
@@ -184,7 +184,7 @@ export function RenewScreen({
         <div className="pt-1">
           {alreadyOpen ? (
           <Card className="flex items-center gap-3">
-            <CheckCircle2 className="h-6 w-6 shrink-0 text-green-600" />
+            <CheckCircle2 className="h-6 w-6 shrink-0 text-success" />
             <div>
               <p className="font-semibold">
                 {justRequested ? t.renew.requested : t.renew.alreadyRequested}

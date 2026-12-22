@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ImageIcon, Lock, MessageCircle, Store, X } from "lucide-react";
 import type { MeDTO } from "@/lib/api/dto";
@@ -169,7 +169,7 @@ export function MarketplaceScreen({
         <>
           <section className="grid grid-cols-2 gap-2">
             {marketplace.visibleCategories.map((category) => (
-              <Card key={category.id} className="min-h-28">
+              <Card key={category.id} className="min-h-0">
                 {category.imageUrl && (
                   <Image src={category.imageUrl} alt="" width={320} height={120} className="mb-2 h-20 w-full rounded-card object-cover" />
                 )}
@@ -207,11 +207,12 @@ export function MarketplaceScreen({
                       Consulta manual para usuarios con acceso activo. Si no estás dentro, se revisa por privado.
                     </p>
                   )}
-                  <Button variant="secondary" onClick={() => setSelectedItem(item)}>
+                  <div className="flex gap-2">
+                  <Button variant="secondary" className="flex-1" onClick={() => setSelectedItem(item)}>
                     Ver detalle
                   </Button>
                   <Button
-                    variant="secondary"
+                    className="flex-1"
                     onClick={() => askForProduct(item)}
                     loading={busyItemId === item.id}
                     disabled={busyItemId !== null}
@@ -223,6 +224,7 @@ export function MarketplaceScreen({
                         ? `Consultar acceso con ${marketplace.settings.creatorName}`
                         : item.ctaLabel}
                   </Button>
+                  </div>
                   {!me && (
                     <Button variant="secondary" onClick={onRetryMe}>
                       Reintentar estado VIP
@@ -247,7 +249,7 @@ export function MarketplaceScreen({
       )}
 
       {error && <p className="text-center text-sm text-tg-destructive">{error}</p>}
-      {success && <p className="text-center text-sm text-green-700">{success}</p>}
+      {success && <p className="text-center text-sm text-success">{success}</p>}
       {fallbackMessage && (
         <Card className="space-y-3">
           <CardTitle>Texto listo para copiar</CardTitle>
@@ -296,7 +298,7 @@ function ProductMedia({
   const imageUrl = failed ? null : item.imageUrl;
 
   return (
-    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-card bg-tg-secondaryBg ring-1 ring-black/5">
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-card bg-tg-secondaryBg ring-1 ring-borderSoft">
       {imageUrl ? (
         <Image
           src={imageUrl}
@@ -325,9 +327,9 @@ function StatusBadge({ status, settings }: { status: MarketplaceItemStatus; sett
     archived: "Archivado",
   };
   const tone: Record<MarketplaceItemStatus, string> = {
-    available: "bg-green-100 text-green-700",
-    reserved: "bg-amber-100 text-amber-700",
-    sold: "bg-zinc-200 text-zinc-600",
+    available: "bg-success/10 text-success",
+    reserved: "bg-warning/10 text-warning",
+    sold: "bg-panelSoft text-muted",
     hidden: "bg-tg-secondaryBg text-tg-hint",
     archived: "bg-tg-secondaryBg text-tg-hint",
   };
@@ -360,6 +362,14 @@ function ItemDetail({
   onInterest: () => void;
   busy: boolean;
 }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <section role="dialog" aria-modal="true" aria-labelledby="marketplace-detail-title" className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4">
       <div className="mx-auto mt-8 max-w-lg space-y-4 rounded-card bg-tg-bg p-5 shadow-xl">
@@ -368,7 +378,7 @@ function ItemDetail({
             <p className="text-xs font-semibold uppercase text-tg-hint">{categoryLabel} · {currentStatusLabel}</p>
             <h2 id="marketplace-detail-title" className="mt-1 text-2xl font-bold">{item.title}</h2>
           </div>
-          <button type="button" onClick={onClose} aria-label="Cerrar detalle" className="rounded-full p-2 ring-1 ring-black/10"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Cerrar detalle" className="rounded-full p-2 ring-1 ring-borderSoft"><X className="h-5 w-5" /></button>
         </div>
         <ProductMedia item={item} categoryLabel={categoryLabel} />
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-tg-hint">{item.description}</p>

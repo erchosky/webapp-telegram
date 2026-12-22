@@ -24,8 +24,8 @@ export function Button({
   const { pending } = useFormStatus();
   const isBusy = pending || Boolean(loading);
   const variants = {
-    primary: "bg-accent text-black hover:bg-[#d8ba7e] bg-tg-button text-tg-buttonText",
-    secondary: "bg-panelSoft text-ink hover:bg-[#282828] border border-borderSoft bg-tg-secondaryBg",
+    primary: "bg-tg-button text-tg-buttonText hover:brightness-110",
+    secondary: "bg-panelSoft text-ink hover:bg-borderSoft border border-borderSoft",
     ghost: "bg-transparent text-muted hover:text-ink hover:bg-panelSoft",
     danger: "bg-danger/15 text-danger hover:bg-danger/25 border border-danger/30"
   };

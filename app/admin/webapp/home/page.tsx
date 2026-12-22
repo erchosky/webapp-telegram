@@ -27,9 +27,9 @@ export default async function HomePage() {
     <main className="mx-auto max-w-5xl space-y-5 p-6">
       <Link href="/admin/webapp" className="text-sm text-tg-button">WebApp</Link>
       <header><p className="text-sm text-tg-hint">Personalización controlada del marketplace público.</p><h1 className="text-3xl font-bold">Home y marketplace</h1></header>
-      {error && <p className="rounded-card bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-card bg-danger/10 p-3 text-sm text-danger">{error}</p>}
       <div className="grid gap-5 lg:grid-cols-[1fr_20rem]">
-        <form action={saveMarketplaceSettings} className="grid gap-4 rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5 md:grid-cols-2">
+        <form action={saveMarketplaceSettings} className="grid gap-4 rounded-card bg-panel p-4 ring-1 ring-borderSoft md:grid-cols-2">
           <Input name="marketplaceHeadline" label="Título del marketplace" value={value} />
           <input type="hidden" name="marketplaceHeaderImageUrl" value={String(value.marketplaceHeaderImageUrl ?? "")} />
           <ImageUploadField name="header_image_file" label="Cabecera del marketplace" currentUrl={String(value.marketplaceHeaderImageUrl ?? "") || null} removeName="remove_header_image" />
@@ -41,13 +41,13 @@ export default async function HomePage() {
           <Input name="marketplaceSoldLabel" label="Texto de agotado/vendido" value={value} />
           <Button className="md:col-span-2" pendingText="Subiendo y guardando...">Guardar personalización</Button>
         </form>
-        <aside className="rounded-card bg-tg-secondaryBg p-4 ring-1 ring-black/5">
+        <aside className="rounded-card bg-panel p-4 ring-1 ring-borderSoft">
           <h2 className="font-semibold">Preview móvil</h2>
-          <div className="mt-4 min-h-80 rounded-[2rem] border border-black/10 bg-tg-bg p-5 shadow-sm">
+          <div className="mt-4 min-h-80 rounded-[2rem] border border-borderSoft bg-tg-bg p-5 shadow-sm">
             <p className="text-xs uppercase text-tg-hint">Marketplace</p>
             <h2 className="mt-2 text-2xl font-bold">{String(value.marketplaceHeadline)}</h2>
             <p className="mt-3 text-sm text-tg-hint">{String(value.marketplaceIntro)}</p>
-            <div className="mt-6 rounded-card border border-dashed border-black/20 p-3"><p className="text-sm font-semibold">{String(value.marketplaceEmptyTitle)}</p><p className="mt-1 text-xs text-tg-hint">{String(value.marketplaceEmptyBody)}</p></div>
+            <div className="mt-6 rounded-card border border-dashed border-borderSoft p-3"><p className="text-sm font-semibold">{String(value.marketplaceEmptyTitle)}</p><p className="mt-1 text-xs text-tg-hint">{String(value.marketplaceEmptyBody)}</p></div>
           </div>
         </aside>
       </div>
@@ -56,9 +56,9 @@ export default async function HomePage() {
 }
 
 function Input({ name, label, value, required = true, type = "text" }: { name: keyof typeof defaults; label: string; value: Record<string, unknown>; required?: boolean; type?: string }) {
-  return <label className="block text-sm"><span className="mb-1 block font-semibold">{label}</span><input name={name} type={type} required={required} defaultValue={String(value[name] ?? "")} className="w-full rounded-card border border-black/10 p-2" /></label>;
+  return <label className="block text-sm"><span className="mb-1 block font-semibold">{label}</span><input name={name} type={type} required={required} defaultValue={String(value[name] ?? "")} className="w-full rounded-card border border-borderSoft p-2" /></label>;
 }
 
 function Textarea({ name, label, value }: { name: keyof typeof defaults; label: string; value: Record<string, unknown> }) {
-  return <label className="block text-sm"><span className="mb-1 block font-semibold">{label}</span><textarea name={name} required defaultValue={String(value[name] ?? "")} className="min-h-24 w-full rounded-card border border-black/10 p-2" /></label>;
+  return <label className="block text-sm"><span className="mb-1 block font-semibold">{label}</span><textarea name={name} required defaultValue={String(value[name] ?? "")} className="min-h-24 w-full rounded-card border border-borderSoft p-2" /></label>;
 }

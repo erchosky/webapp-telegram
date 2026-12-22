@@ -119,7 +119,7 @@ export function AppShell({ devSandbox = false }: { devSandbox?: boolean }) {
         )}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-black/5 bg-tg-bg/95 backdrop-blur">
+      <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-borderSoft bg-tg-bg/95 backdrop-blur">
         <div
           className="mx-auto flex w-full max-w-md items-stretch justify-around pb-[env(safe-area-inset-bottom)]"
           role="tablist"

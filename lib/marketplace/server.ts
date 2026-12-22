@@ -1,4 +1,5 @@
 import "server-only";
+import { formatPrice } from "@/lib/utils";
 import { ServiceError } from "@/lib/api/respond";
 import {
   buildMarketplaceCatalog,
@@ -262,7 +263,7 @@ function imageUrl(image: ImageRow | undefined): string | undefined {
 function priceLabel(price: ItemRow["price"], currency: string | null): string | undefined {
   const amount = numberValue(price);
   if (amount === undefined) return undefined;
-  return `${amount.toLocaleString("es-ES")} ${currency ?? "EUR"}`;
+  return formatPrice(amount, currency);
 }
 
 function numberValue(value: number | string | null): number | undefined {
