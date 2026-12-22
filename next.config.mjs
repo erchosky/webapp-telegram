@@ -6,6 +6,8 @@ const nextConfig = {
     serverActions: { bodySizeLimit: "6mb" },
   },
   images: {
+    // Next.js 16 no optimiza imágenes de direcciones locales. Solo hace falta en las pruebas, con Supabase en 127.0.0.1.
+    dangerouslyAllowLocalIP: process.env.E2E_TEST_MODE === "1",
     remotePatterns: [
       { protocol: "https", hostname: "telegram.org" },
       { protocol: "https", hostname: "t.me" },
